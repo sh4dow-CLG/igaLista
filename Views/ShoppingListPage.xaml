@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingListApp.Views.ShoppingListPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource PageColor}"
+             Title="Lista zakupów">
+    <ScrollView>
+        <VerticalStackLayout x:Name="PageContent"
+                             Padding="20,24"
+                             Spacing="20"
+                             MaximumWidthRequest="880">
+            <VerticalStackLayout x:Name="ListPanel"
+                                 Spacing="16">
+                <Label Text="Lista zakupów"
+                       Style="{StaticResource Heading}" />
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="12">
+                    <Button Text="Dodaj produkt"
+                            Style="{StaticResource PrimaryButton}"
+                            Clicked="OpenProduct_Clicked" />
+                    <Button Grid.Column="1"
+                            Text="Dodaj kategorię"
+                            Clicked="OpenCategory_Clicked" />
+                </Grid>
+                <Label x:Name="EmptyList"
+                       Text="Lista jest pusta. Wybierz „Dodaj produkt”, aby rozpocząć." />
+                <VerticalStackLayout x:Name="CategoryList"
+                                     Spacing="20" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="ProductPanel"
+                                 IsVisible="False"
+                                 Spacing="12">
+                <Label Text="Dodaj produkt"
+                       Style="{StaticResource Heading}" />
+                <Label Text="Nazwa produktu"
+                       Style="{StaticResource FieldLabel}" />
+                <Entry x:Name="ProductName"
+                       SemanticProperties.Description="Nazwa produktu" />
+                <Label Text="Ilość"
+                       Style="{StaticResource FieldLabel}" />
+                <Entry x:Name="ProductQuantity"
+                       Text="1"
+                       Keyboard="Numeric"
+                       SemanticProperties.Description="Ilość produktu" />
+                <Label Text="Jednostka"
+                       Style="{StaticResource FieldLabel}" />
+                <Entry x:Name="ProductUnit"
+                       Text="szt."
+                       SemanticProperties.Description="Jednostka, na przykład szt., kg lub l" />
+                <Label Text="Kategoria"
+                       Style="{StaticResource FieldLabel}" />
+                <Picker x:Name="ProductCategory"
+                        ItemDisplayBinding="{Binding Name}"
+                        SemanticProperties.Description="Kategoria produktu" />
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="12">
+                    <Button Text="Anuluj"
+                            Clicked="Cancel_Clicked" />
+                    <Button Grid.Column="1"
+                            Text="Dodaj do listy"
+                            Style="{StaticResource PrimaryButton}"
+                            Clicked="AddProduct_Clicked" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout x:Name="CategoryPanel"
+                                 IsVisible="False"
+                                 Spacing="12">
+                <Label Text="Dodaj kategorię"
+                       Style="{StaticResource Heading}" />
+                <Label Text="Nazwa kategorii"
+                       Style="{StaticResource FieldLabel}" />
+                <Entry x:Name="CategoryName"
+                       SemanticProperties.Description="Nazwa nowej kategorii" />
+                <Grid ColumnDefinitions="*,*"
+                      ColumnSpacing="12">
+                    <Button Text="Anuluj"
+                            Clicked="Cancel_Clicked" />
+                    <Button Grid.Column="1"
+                            Text="Dodaj kategorię"
+                            Style="{StaticResource PrimaryButton}"
+                            Clicked="AddCategory_Clicked" />
+                </Grid>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
